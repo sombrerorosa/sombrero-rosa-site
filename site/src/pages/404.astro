@@ -1,0 +1,44 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+---
+<Base title="Página no encontrada — Sombrero Rosa" description="La página que buscás no existe o se movió de lugar.">
+  <Fragment slot="head">
+    <meta name="robots" content="noindex, nofollow" />
+  </Fragment>
+  <Header />
+  <main>
+    <section class="nf-hero">
+      <div class="nf-hero-inner">
+        <span class="sr-section-num">Error 404</span>
+        <h1 class="nf-title">Esta página no existe.</h1>
+        <p class="nf-lead">Puede que el link esté roto o que la página se haya movido. Probá alguno de estos caminos:</p>
+        <div class="nf-ctas">
+          <a href="/" class="btn btn-primary btn-pill">Ir al inicio</a>
+          <a href="/blog" class="btn btn-ghost-on-dark btn-pill">Ver el blog</a>
+          <a href="/#contacto" class="btn btn-ghost-on-dark btn-pill">Contacto</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Base>
+
+<style>
+  .nf-hero { background: var(--black-2); color: #fff; padding: 120px 32px; text-align: center; }
+  .nf-hero-inner { max-width: 560px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; }
+  .nf-hero .sr-section-num { color: rgba(255,255,255,0.5); }
+  .nf-hero .sr-section-num::after { background: var(--rosa); }
+  .nf-title {
+    font-family: var(--font-display); font-weight: 600;
+    font-size: clamp(32px, 4vw, 44px); line-height: 1.15;
+    letter-spacing: -0.02em; margin: 10px 0 0; color: #fff;
+  }
+  .nf-lead { margin-top: 16px; font-size: 16px; line-height: 1.6; color: rgba(255,255,255,0.7); }
+  .nf-ctas { margin-top: 28px; display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+
+  @media (max-width: 640px) {
+    .nf-hero { padding: 80px 20px; }
+  }
+</style>
