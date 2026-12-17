@@ -1,13 +1,18 @@
 export const SITE_URL = 'https://sombrerorosa.com';
+export const ORG_ID = `${SITE_URL}/#organization`;
 export const ORG_NAME = 'Sombrero Rosa';
 export const ORG_DESCRIPTION = 'Agencia de marketing. Hacemos crecer tu marca, negocio y relación con clientes.';
+// Ubicación unificada a propósito (title, meta, footer y JSON-LD usan todos
+// "Buenos Aires" sin más detalle): no se lee de settings.address, un campo
+// libre de Sanity que había quedado con "Canning, Buenos Aires" y generaba
+// inconsistencia entre fuentes.
+const ORG_LOCALITY = 'Buenos Aires';
 
 type SiteSettings = {
   email?: string;
   phone?: string;
   instagram?: string;
   tiktok?: string;
-  address?: string;
 } | null | undefined;
 
 export function organizationSchema(settings: SiteSettings) {
@@ -20,6 +25,7 @@ export function organizationSchema(settings: SiteSettings) {
   return {
     '@context': 'https://schema.org',
     '@type': 'Organization',
+    '@id': ORG_ID,
     name: ORG_NAME,
     description: ORG_DESCRIPTION,
     url: SITE_URL,
@@ -28,7 +34,7 @@ export function organizationSchema(settings: SiteSettings) {
     telephone: settings?.phone || '+54 11 7246 5685',
     address: {
       '@type': 'PostalAddress',
-      addressLocality: settings?.address || 'Buenos Aires',
+      addressLocality: ORG_LOCALITY,
       addressCountry: 'AR',
     },
     areaServed: 'AR',
@@ -74,13 +80,9 @@ export function blogPostingSchema(post: {
     dateModified: post.publishedAt,
     ...(imageUrl ? { image: [imageUrl] } : {}),
     author: isOrgByline
-      ? { '@type': 'Organization', name: ORG_NAME, url: SITE_URL }
+      ? { '@id': ORG_ID }
       : { '@type': 'Person', name: post.author },
-    publisher: {
-      '@type': 'Organization',
-      name: ORG_NAME,
-      logo: { '@type': 'ImageObject', url: `${SITE_URL}/assets/logo-sombrero-rosa.png` },
-    },
+    publisher: { '@id': ORG_ID },
     mainEntityOfPage: url,
     url,
   };
