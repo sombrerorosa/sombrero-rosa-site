@@ -12,8 +12,8 @@ type SiteSettings = {
 
 export function organizationSchema(settings: SiteSettings) {
   const sameAs = [
-    settings?.instagram || 'https://www.instagram.com/sombrerorosastudio/',
-    'https://www.facebook.com/sombrerorosastudio',
+    settings?.instagram || 'https://www.instagram.com/sombrerorosa.agencia/',
+    'https://www.facebook.com/sombrerorosa.agencia',
     settings?.tiktok,
   ].filter(Boolean);
 
